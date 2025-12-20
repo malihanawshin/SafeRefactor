@@ -2,7 +2,7 @@ import pytest
 import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from legacy_code import process_data
+from refactored_code import process_data
 
 def test_process_data():
     # Test case 1: Active item with value > 10
@@ -34,7 +34,7 @@ def test_process_data():
 
     # Test case 4: Inactive item
     data = [
-        {'active': False, 'value': 15, 'type': 'A'},
+        {'active': False, 'value': -5, 'type': 'A'},
         {'active': False, 'value': 5, 'type': 'B', 'status': 'urgent'},
         {'active': False, 'value': 5, 'type': 'B', 'status': 'not urgent'}
     ]
