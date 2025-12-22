@@ -1,3 +1,6 @@
+Safe Refactor
+=============
+
 **SafeRefactor** is an agentic framework designed to automate the reduction of technical debt in legacy Python codebases while strictly preserving behavioral correctness. It addresses the "hallucination" challenge in LLM-based coding agents by implementing a **Test-Driven Verification Loop** that locks in behavior before any code modification occurs.
 
   ## Research Problem
