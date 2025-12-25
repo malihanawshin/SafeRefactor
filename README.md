@@ -1,7 +1,7 @@
 Safe Refactor
 =============
 
-**SafeRefactor** is an agentic framework designed to automate the reduction of technical debt in legacy Python codebases while strictly preserving behavioral correctness. It addresses the "hallucination" challenge in LLM-based coding agents by implementing a **Test-Driven Verification Loop** that locks in behavior before any code modification occurs.
+**SafeRefactor** is an agentic framework designed to automate the reduction of technical debt in legacy Python codebases while strictly preserving behavioral correctness. It addresses the hallucination challenge in LLM-based coding agents by implementing a **Test-Driven Verification Loop** that locks in behavior before any code modification occurs.
 
   ## Research Problem
 Large Language Models (LLMs) are capable of refactoring complex code but often introduce subtle regression bugs (e.g., incorrect boundary logic, missing edge case handling). In critical software systems, "mostly correct" is not acceptable.
@@ -21,14 +21,14 @@ Large Language Models (LLMs) are capable of refactoring complex code but often i
 
 2.  **Behavioral Locking (The QA Agent):**
     *   Uses **Llama 3** (via Groq) to generate a comprehensive `pytest` suite for the specific function.
-    *   Ensures the test suite passes on the *original* code before proceeding.
+    *   Ensures the test suite passes on the original code before proceeding.
 
 3.  **Automated Refactoring (The Architect):**
     *   Prompts the LLM to apply specific refactoring patterns (Guard Clauses, Method Extraction, Dictionary Dispatch).
     *   Strictly instructed to preserve logic for edge cases (e.g., negative values, inactive flags).
 
 4.  **Verification & Self-Correction:**
-    *   Runs the generated test suite against the *refactored* code.
+    *   Runs the generated test suite against the refactored code.
     *   **Pass:** The refactored code is saved.
     *   **Fail:** The system automatically **reverts** the changes to prevent regression.
 
@@ -62,7 +62,6 @@ Tested on a high-complexity data processing algorithm (`process_data`):
     source venv/bin/activate  # Windows: venv\Scripts\activate
     pip install -r requirements.txt
     ```
-    *(Note: If `requirements.txt` is missing, install: `pip install groq radon pytest python-dotenv`)*
 
 3.  **Configure API Key:**
     Create a `.env` file in the root directory:
@@ -84,7 +83,7 @@ Create a regression test suite for the identified functions.
 ```bash
 python agent.py
 ```
-*Output: Creates `tests/test_<function>.py`*
+*Output: Creates `tests/test_process_data.py`*
 
 **Step 3: Refactor & Verify**
 Attempt to refactor the code and automatically verify it.
